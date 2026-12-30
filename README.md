@@ -1,6 +1,6 @@
 # Folded Post · The Late Letter
 
-**[Play Chapter 1 in your browser](https://ymkt-95.github.io/folded-post-case-study/)** · Four crossings · No installation or sign-in
+**[Play Chapter 1 in your browser](https://ymkt-95.github.io/folded-post-case-study/)** · No sign-in to play · [Public feedback on GitHub](https://github.com/YMKT-95/folded-post-case-study/issues/new?title=%5BPlaytest%5D%20Chapter%201&body=Where%20were%20you%20in%20the%20game%3F%0A%0AWhat%20stood%20out%20or%20felt%20unclear%3F%0A%0A)
 
 <details>
 <summary>Scan to play on a phone</summary>
@@ -21,6 +21,18 @@ A postal worker crosses a paper town to deliver a letter that spent years in the
 
 *Watch the purple 3 on the right, then the bridge at the top. A white tap ring marks the input in this browser capture.*
 
+## My role as a graduate developer
+
+I led the design and mobile playtesting of this four-level chapter. A player walking away from the flag might be lost or might be exploring. I wanted those detours to feel worthwhile while keeping the main route clear.
+
+- **Prototype comparison.** I played two versions of the final crossing on my phone and kept the one that asks players to turn the same bridge twice. Each turn serves a different purpose.
+- **Mobile UX.** The early boards felt disconnected. I asked for a shared town map, checked its landmarks against the boards and kept the route lines in an optional replay so the overview stayed legible.
+- **Scope and storytelling.** I capped the Waystation conversation at eight exchanges. When I questioned why two sisters who spoke every day had never discussed the missing letter, we used their routine radio calls to show how they avoided the subject.
+- **Defect investigation.** I compared an existing save with a fresh run and captured where the missing postmark moved. Those screenshots became regression cases for a visual bug that checking the save alone had missed.
+- **Release planning.** I wanted anyone to play from a link while keeping the editable project private. I chose a separate GitHub Pages repository for the compiled game and this case study. The scripts and media delivered to browsers are public.
+
+**AI collaboration.** I set the constraints, tested successive builds on my phone and made the design decisions. ChatGPT and Codex helped with story, implementation, art, audio, tests and release preparation.
+
 ## Playing on a phone
 
 Hold your phone upright. Tap an island across a solid bridge to walk there. Stand on the island with a numbered tab, then tap the tab to turn its matching bridge. Dashed lines show where it could go.
@@ -31,7 +43,7 @@ Hold your phone upright. Tap an island across a solid bridge to walk there. Stan
 
 In the first crossing, the tab sits at the hinge. One tap turns the bridge toward the flag. In the second, the player must walk away from the flag, turn a distant bridge and retrace their steps. Matching numbers and a dotted line show which bridge will move. The player still has to work out how to get back to it.
 
-For the fourth crossing we built two playable routes. Would asking the player to turn bridge 2 again feel repetitive? The project owner preferred the version with the extra turn in a phone playtest. The first turn creates a way back to the Waystation. The second opens the way to the lighthouse. We kept both turns and gave the player a fixed stone path for orientation.
+In the fourth crossing, the first turn of bridge 2 opens a way back to the Waystation. The second opens the way to the lighthouse. A fixed stone path gives the player a landmark while the bridges change around it.
 
 | Crossing | What changes | Shortest solution |
 | --- | --- | ---: |
@@ -40,7 +52,7 @@ For the fourth crossing we built two playable routes. Would asking the player to
 | Not Just Yet | Plan the order of three switches | 14 actions |
 | The Last Light | Reuse a bridge alongside a fixed path | 14 actions |
 
-A breadth-first search checks the shortest routes over the worker’s location and bridge positions. A walk to an adjacent island and a turn each cost one action. Players can take as many detours as they like.
+The solver treats each combination of location and bridge positions as a state. Walking to an adjacent island and turning a bridge each cost one action, so a breadth-first search finds the shortest solution. Levels 3 and 4 both take 14 actions. In Level 3 the challenge is choosing which switch to use next. In Level 4 it’s recognising when to return to a switch you’ve already used.
 
 ## What makes the long way worthwhile?
 
@@ -50,9 +62,9 @@ A breadth-first search checks the shortest routes over the worker’s location a
   <img src="keeper.jpg" width="30%" alt="The station keeper remembers a sketch from the bench at Old Pier">
 </p>
 
-An early playtest raised a useful possibility. A player exploring a route that leads away from the goal might reach Driftwood Cove. A torn ferry ticket now rewards that visit. It joins a gull postmark and a lighthouse sketch in the journal. Neither the puzzles nor the conversation at the Waystation are required to read the letters.
+Walking away from the flag can take a player to Driftwood Cove. A torn ferry ticket rewards that visit. It joins a gull postmark and a lighthouse sketch in the journal. Neither the puzzles nor the conversation at the Waystation are required to read the letters.
 
-The local boards share five landmarks on one town map. In a phone playtest, the Postal Landing label sat halfway between a waysign and a red mail slot. Moving it directly above the slot gave players a landmark to look for when the third crossing begins. The map opens from any board and closes back to the same view.
+On the first town map, the Postal Landing label sat halfway between a waysign and a red mail slot. I could read it as the name of either island. The label now points directly at the slot, the same one waiting beside the postal worker at the start of Level 3.
 
 At the lighthouse the player sets the reading pace. A sleeve wiping a fogged ferry window carries part of the story without another line of dialogue.
 
@@ -60,7 +72,7 @@ At the lighthouse the player sets the reading pace. A sleeve wiping a fogged fer
 
 <img src="stamps.jpg" width="185" align="right" alt="The journal after delivery, with postmarks 01 through 04 visible">
 
-During an iPhone playtest a postmark disappeared from the journal. Starting over changed which one was missing. The empty space was a clue. The page had reserved room for four stamps, and the automated test counted four.
+After I finished the chapter on an iPhone, the journal showed 02, 03 and 04. I started a new game and checked after each crossing. This time 02 was missing from the second crossing onwards. The empty space was a clue. The layout had reserved four slots and the automated test counted four stamps.
 
 The journal used to reuse the same images that animated the arrival of each stamp. Simulating the loss of a hidden image reproduced the gap. Now the journal prints the seals and the text together. Only the incoming stamp gets its own animated layer.
 
@@ -68,10 +80,10 @@ The regression test checks the red ink in each slot on a browser screenshot. It 
 
 <br clear="right">
 
-## Evidence and open questions
+## Verification and playtest questions
 
-The M3.6.1 project passed 96 automated tests. Chrome touch simulations covered all four crossings, skip and replay, saved progress and the reduced-motion stills. The ending was checked at 320 × 568 and 390 × 699. These are browser viewport checks. The next test is to watch first-time players on phones. Can they predict which bridge will move at Old Pier? Do they recognise the place where the next crossing begins?
+The project passed 96 automated tests. Browser checks covered all four crossings, saved progress, skipping and replaying the ending, and reduced motion. The feedback flow was checked at 320 × 568 and 390 × 699, including the fallback when clipboard access is blocked.
 
-**Roles** · The project owner directed the game, reviewed the story and art, playtested on a phone and selected the final route. ChatGPT and Codex assisted with design, writing, implementation, artwork, sound, testing and documentation.
+**Trying it for the first time?** At Old Pier, which bridge did you expect the purple tab to move? Was there a point where the route stopped making sense?
 
-**Repository** · The case study and gameplay captures live here alongside the compiled Web Mobile game in `docs/`. The editable Creator project and development history remain private.
+Open **Settings → Feedback** during play or **Give feedback** after the ending. You can review a draft before posting a public [GitHub issue](https://github.com/YMKT-95/folded-post-case-study/issues/new?title=%5BPlaytest%5D%20Chapter%201). Without a GitHub account, copy your note or use Share on supported devices to send it back to whoever invited you.
