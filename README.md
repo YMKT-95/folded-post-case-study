@@ -11,7 +11,7 @@
 
 A postal worker crosses a paper town to deliver a letter that spent years in the lining of a mailbag. Each numbered tab turns a bridge. Sometimes the bridge is on the other side of the bay.
 
-**Mobile browser puzzle · Cocos Creator 3.8.8 · TypeScript · Chapter 1 playable in English**
+**AI-assisted game development & UX design** · Mobile web · Cocos Creator 3.8.8 · TypeScript · Playable in English
 
 <p align="center">
   <img src="bridge.gif" width="33%" alt="At Old Pier, tapping the purple 3 on the right swings a distant bridge toward the Waystation">
@@ -21,17 +21,24 @@ A postal worker crosses a paper town to deliver a letter that spent years in the
 
 *Watch the purple 3 on the right, then the bridge at the top. A white tap ring marks the input in this browser capture.*
 
-## My role as a graduate developer
+<a name="my-role-as-a-graduate-developer"></a>
 
-I led the design and mobile playtesting of this four-level chapter. A player walking away from the flag might be lost or might be exploring. I wanted those detours to feel worthwhile while keeping the main route clear.
+## My contribution
 
-- **Prototype comparison.** I played two versions of the final crossing on my phone and kept the one that asks players to turn the same bridge twice. Each turn serves a different purpose.
-- **Mobile UX.** The early boards felt disconnected. I asked for a shared town map, checked its landmarks against the boards and kept the route lines in an optional replay so the overview stayed legible.
-- **Scope and storytelling.** I capped the Waystation conversation at eight exchanges. When I questioned why two sisters who spoke every day had never discussed the missing letter, we used their routine radio calls to show how they avoided the subject.
-- **Defect investigation.** I compared an existing save with a fresh run and captured where the missing postmark moved. Those screenshots became regression cases for a visual bug that checking the save alone had missed.
-- **Release planning.** I wanted anyone to play from a link while keeping the editable project private. I chose a separate GitHub Pages repository for the compiled game and this case study. The scripts and media delivered to browsers are public.
+I defined the gameplay requirements, made the final design decisions and playtested successive builds on my iPhone. My feedback described what I expected, what happened and what I wanted to change.
 
-**AI collaboration.** I set the constraints, tested successive builds on my phone and made the design decisions. ChatGPT and Codex helped with story, implementation, art, audio, tests and release preparation.
+- **Puzzle design.** I compared two playable versions of the final crossing to see whether turning bridge 2 twice would feel repetitive. I kept both turns because the first creates a way back to the Waystation and the second opens the route to the lighthouse.
+- **Mobile UX.** The first three boards felt disconnected. I asked for a shared town map, then flagged a label that could refer to either of two islands. I kept route lines in an optional walk review so the overview stayed legible.
+- **Scope and pacing.** I capped the Waystation conversation at eight exchanges to keep the player in control. I also questioned why two sisters who spoke every day had never discussed the missing letter. Their routine radio calls became a way to show them avoiding the subject.
+- **Playtesting and bug reporting.** I compared an existing save with a fresh game and captured the [missing postmarks](#when-four-stamps-looked-like-three) after each crossing. The screenshots showed that the gap moved between runs.
+
+## AI-assisted development
+
+OpenAI Codex wrote most of the game’s TypeScript code and the automated tests. I used ChatGPT and Codex to explore story ideas, create art and audio, and prepare the browser release.
+
+For example, on my first attempt to zoom out, the minus button looked active but did nothing. I asked Codex to make both limits clear. At the original scale, the minus button should look disabled. At maximum zoom, the plus button should do the same. I checked the revised controls on my phone.
+
+I wanted players to try the game from a link while keeping the editable Creator project private. This separate repository serves the compiled game through GitHub Pages. The browser scripts and media are public.
 
 ## Playing on a phone
 
@@ -43,7 +50,7 @@ Hold your phone upright. Tap an island across a solid bridge to walk there. Stan
 
 In the first crossing, the tab sits at the hinge. One tap turns the bridge toward the flag. In the second, the player must walk away from the flag, turn a distant bridge and retrace their steps. Matching numbers and a dotted line show which bridge will move. The player still has to work out how to get back to it.
 
-In the fourth crossing, the first turn of bridge 2 opens a way back to the Waystation. The second opens the way to the lighthouse. A fixed stone path gives the player a landmark while the bridges change around it.
+In the fourth crossing, a fixed stone path gives the player a landmark while the bridges change around it.
 
 | Crossing | What changes | Shortest solution |
 | --- | --- | ---: |
@@ -72,11 +79,11 @@ At the lighthouse the player sets the reading pace. A sleeve wiping a fogged fer
 
 <img src="stamps.jpg" width="185" align="right" alt="The journal after delivery, with postmarks 01 through 04 visible">
 
-After I finished the chapter on an iPhone, the journal showed 02, 03 and 04. I started a new game and checked after each crossing. This time 02 was missing from the second crossing onwards. The empty space was a clue. The layout had reserved four slots and the automated test counted four stamps.
+After I finished the chapter on my iPhone, the journal showed 02, 03 and 04. I started a new game and checked after each crossing. This time 02 was missing from the second crossing onwards. I sent Codex four screenshots showing exactly which slot was empty each time.
 
-The journal used to reuse the same images that animated the arrival of each stamp. Simulating the loss of a hidden image reproduced the gap. Now the journal prints the seals and the text together. Only the incoming stamp gets its own animated layer.
+The existing test counted four stamps even when only three were visible. Codex reproduced the gap by simulating the loss of a hidden image shared with the arrival animation, then changed the journal to print the seals and text together. Only the incoming stamp gets its own animated layer.
 
-The regression test checks the red ink in each slot on a browser screenshot. It caught all four reported gaps in the original phone captures. The revised build passed the same checks in Chrome and Mac WebKit, including a fresh game and a returning player’s save.
+The new Playwright regression test checks for red ink in each slot. It caught the gap in all four of my original screenshots. The revised build passed the visual checks in Chrome and Mac WebKit with both a fresh game and a returning player’s save.
 
 <br clear="right">
 
